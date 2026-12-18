@@ -1,0 +1,30 @@
+databases:
+  - name: nourish-db
+    plan: free
+    databaseName: nourish
+    region: singapore
+
+services:
+  - type: web
+    name: nourish-meal-planner
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nourish-db
+          property: connectionString
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5-5
+      - key: AI_DAILY_LIMIT
+        value: "150"
+      - key: SIGNUP_CODE
+        sync: false

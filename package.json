@@ -1,0 +1,11 @@
+{
+  "name": "nourish-meal-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI weight-loss and meal planner: accounts, Postgres storage and an Anthropic AI proxy.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "5.1.0", "pg": "8.16.3" }
+}
